@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Темна тема за замовчуванням — Vader Cockpit */
+:root,
+[data-theme="dark"] {
+  --bg: #050608;
+  --bg-grad: radial-gradient(circle at 14% 0%, rgba(225, 29, 72, 0.12), transparent 42%),
+             radial-gradient(circle at 88% 8%, rgba(148, 163, 184, 0.06), transparent 44%);
+  --card: #0B0D12;
+  --card-border: rgba(148, 163, 184, 0.13);
+  --border-strong: rgba(225, 29, 72, 0.45);
+  --surface-2: #12151E;
+  --text: #F1F5F9;
+  --text-muted: #7C879B;
+  --accent: #E11D48;
+  --accent-hover: #F43F5E;
+  --ok: #10B981;
+  --ok-soft: rgba(16, 185, 129, 0.15);
+  --soon: #E59A4B;
+  --soon-soft: rgba(229, 154, 75, 0.15);
+  --due: #FB7185;
+  --due-soft: rgba(225, 29, 72, 0.18);
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.72);
+  --glow: 0 0 28px rgba(225, 29, 72, 0.14);
+}
+
+/* Світла тема — Imperial White */
+[data-theme="light"] {
+  --bg: #F1F3F6;
+  --bg-grad: radial-gradient(circle at 14% 0%, rgba(190, 18, 60, 0.07), transparent 42%),
+             radial-gradient(circle at 88% 0%, rgba(15, 23, 42, 0.05), transparent 44%);
+  --card: #FFFFFF;
+  --card-border: #D2D8E2;
+  --border-strong: rgba(190, 18, 60, 0.42);
+  --surface-2: #E6E9EF;
+  --text: #0B0D12;
+  --text-muted: #556072;
+  --accent: #BE123C;
+  --accent-hover: #9F1239;
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.12);
+  --soon: #D97706;
+  --soon-soft: rgba(217, 119, 6, 0.13);
+  --due: #BE123C;
+  --due-soft: rgba(190, 18, 60, 0.12);
+  --shadow-card: 0 10px 28px rgba(11, 13, 18, 0.08);
+  --glow: 0 0 0 transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  background-image: var(--bg-grad);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-surface {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.card-surface::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0.9;
+}
+
+.btn-rounded {
+  border-radius: 11px;
+}

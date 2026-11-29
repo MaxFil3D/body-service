@@ -1,0 +1,18 @@
+{
+  "name": "BodyService",
+  "short_name": "BodyService",
+  "description": "Zero-backend preventive health maintenance tracker — service book for your body.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050608",
+  "theme_color": "#E11D48",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
