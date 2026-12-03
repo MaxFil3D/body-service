@@ -59,6 +59,9 @@ export const TRANSLATIONS = {
     restoreCorePresets: 'Відновити 6 базових пунктів',
     profileSwitchHint: 'Інтервали пресетів адаптовано під профіль',
     filterAll: 'Усі',
+    hudRanks: ['Кадет', 'Пілот', 'Лейтенант', 'Командор', 'Адмірал'],
+    hudLevel: 'Рівень',
+    hudNextLevel: (xp: number, level: number) => `ще ${xp} XP до рівня ${level}`,
   },
   en: {
     appTitle: 'BodyService',
@@ -118,6 +121,9 @@ export const TRANSLATIONS = {
     restoreCorePresets: 'Restore 6 core checkups',
     profileSwitchHint: 'Preset intervals updated for profile',
     filterAll: 'All',
+    hudRanks: ['Cadet', 'Pilot', 'Lieutenant', 'Commander', 'Admiral'],
+    hudLevel: 'Level',
+    hudNextLevel: (xp: number, level: number) => `${xp} XP to level ${level}`,
   },
 } as const;
 

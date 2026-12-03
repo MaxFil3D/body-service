@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bodyservice-v2-vader';
+const CACHE_NAME = 'bodyservice-v3-holo';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

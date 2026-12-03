@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AddServiceModal } from './components/AddServiceModal';
 import { BodyIndexHero, type StatusFilter } from './components/BodyIndexHero';
 import { Header } from './components/Header';
+import { PilotHud } from './components/PilotHud';
 import { ServiceCard } from './components/ServiceCard';
 import { getTranslations } from './lib/i18n';
 import {
@@ -12,6 +13,7 @@ import {
   PROFILE_META,
   type PresetDefinition,
 } from './lib/presets';
+import { calculatePilotProgress } from './lib/pilot';
 import { calculateBodyIndex, getTodayIso } from './lib/schedule';
 import {
   exportStateJson,
@@ -39,7 +41,7 @@ export function App() {
     document.documentElement.lang = state.language === 'ua' ? 'uk' : 'en';
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', state.theme === 'dark' ? '#050608' : '#F1F3F6');
+      metaTheme.setAttribute('content', state.theme === 'dark' ? '#050608' : '#F9FAFC');
     }
   }, [state.theme, state.language]);
 
@@ -57,6 +59,8 @@ export function App() {
     () => calculateBodyIndex(state.items, today),
     [state.items, today]
   );
+
+  const pilot = useMemo(() => calculatePilotProgress(state.items), [state.items]);
 
   const filteredItems = useMemo(() => {
     if (activeFilter === 'all') return evaluated;
@@ -230,7 +234,7 @@ export function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <div className="mx-auto w-full max-w-5xl flex-1 px-4 sm:px-6 pb-10">
+      <div className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 lg:px-10 pb-10">
         <Header
           language={state.language}
           theme={state.theme}
@@ -255,6 +259,8 @@ export function App() {
         )}
 
         <main className="mt-4 space-y-5">
+          <PilotHud progress={pilot} language={state.language} />
+
           <BodyIndexHero
             summary={summary}
             profile={state.profile}
@@ -283,7 +289,7 @@ export function App() {
               </button>
             </section>
           ) : (
-            <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
               {filteredItems.map((ev) => (
                 <ServiceCard
                   key={ev.item.id}
@@ -304,7 +310,7 @@ export function App() {
         className="border-t py-5 px-4 sm:px-6"
         style={{ borderColor: 'var(--card-border)' }}
       >
-        <div className="mx-auto max-w-5xl flex items-start gap-2.5 text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+        <div className="mx-auto max-w-7xl flex items-start gap-2.5 text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
           <ShieldCheck className="h-4 w-4 shrink-0 mt-0.5" style={{ color: 'var(--ok)' }} />
           <p>{t.disclaimer}</p>
         </div>

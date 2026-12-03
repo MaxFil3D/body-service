@@ -41,7 +41,7 @@ export function BodyIndexHero({
   const profileList: ProfileId[] = ['base', 'canada', 'ukraine'];
 
   return (
-    <section className="card-surface p-5 sm:p-6">
+    <section className="card-surface card-tile p-5 sm:p-6">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         {/* Left: Donut + Title + Counts */}
         <div className="flex items-center gap-5">
